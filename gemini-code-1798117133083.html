@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شاتنا | عالمك الاجتماعي يبدأ هنا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0a0f1c;
+      color: #f8fafc;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #f5c542 0%, #d4af37 50%, #aa7c11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-bg {
+      background: linear-gradient(135deg, #f5c542 0%, #d4af37 100%);
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 197, 66, 0.55);
+      transform: translateY(-4px);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 25% 30%, rgba(212, 175, 55, 0.16), transparent 55%),
+                  radial-gradient(circle at 80% 70%, rgba(30, 58, 138, 0.28), transparent 60%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0a0f1c]/85 backdrop-blur-md border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl gold-bg flex items-center justify-center shadow-lg shadow-amber-500/20">
+          <svg class="w-6 h-6 text-[#0a0f1c]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.75 1.46 5.21 3.74 6.81L4.5 22l4.18-1.9c1.05.29 2.17.45 3.32.45 5.52 0 10-3.92 10-8.8C22 6.92 17.52 3 12 3zm-3 10.5a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm3 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm3 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+          </svg>
+        </div>
+        <span class="text-2xl font-extrabold gold-text" data-i18n="brand">شاتنا</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#download" class="hover:text-amber-400 transition" data-i18n="nav_download">تحميل</a>
+        <a href="#features" class="hover:text-amber-400 transition" data-i18n="nav_features">المميزات</a>
+        <button onclick="openModal('privacyModal')" class="hover:text-amber-400 transition" data-i18n="nav_privacy">سياسة الخصوصية</button>
+        <button onclick="openModal('termsModal')" class="hover:text-amber-400 transition" data-i18n="nav_terms">شروط الاستخدام</button>
+      </nav>
+
+      <!-- Language Button -->
+      <button id="langBtn" onclick="toggleLang()" class="px-4 py-1.5 rounded-full text-xs font-bold gold-bg text-[#0a0f1c] shadow-md hover:opacity-90 transition">
+        EN
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden hero-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Text & Download Buttons -->
+        <div class="text-center lg:text-start space-y-7 order-1 lg:order-1">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+            <span class="gold-text" data-i18n="hero_title">عالمك الاجتماعي يبدأ هنا</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
+            تعرّف على أصدقاء جدد، شارك في المحادثات الصوتية، وتبادل الرسائل مع مجتمع نابض بالحياة.
+          </p>
+
+          <!-- Download Buttons -->
+          <div id="download" class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+            <!-- Windows -->
+            <a href="#" class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 hover:bg-slate-800 transition shadow-lg">
+              <svg class="w-6 h-6 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+              </svg>
+              <div class="text-start leading-tight">
+                <span class="block text-[10px] text-slate-400" data-i18n="dl_for">تحميل لنظام</span>
+                <span class="text-sm font-bold text-white">Windows</span>
+              </div>
+            </a>
+
+            <!-- Google Play -->
+            <a href="#" class="flex items-center gap-2.5 px-5 py-3 rounded-2xl gold-bg text-[#0a0f1c] font-bold hover:opacity-90 transition shadow-lg shadow-amber-500/20">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .61.1.86.28l14.15 8.5c.72.43.72 1.49 0 1.92l-14.15 8.5c-.25.18-.55.28-.86.28-.83 0-1.5-.67-1.5-1.5z"/>
+              </svg>
+              <span class="text-sm">Google Play</span>
+            </a>
+
+            <!-- App Store -->
+            <a href="#" class="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-white font-bold transition shadow-lg">
+              <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.09.08 2.2-.54 2.88-1.36z"/>
+              </svg>
+              <span class="text-sm">App Store</span>
+            </a>
+
+            <!-- APK -->
+            <a href="#" class="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-white font-bold transition shadow-lg">
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              <span class="text-sm" data-i18n="apk_btn">ملف APK</span>
+            </a>
+
+            <!-- macOS Dropdown -->
+            <div class="relative">
+              <button onclick="document.getElementById('macMenu').classList.toggle('hidden')" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-white font-bold transition shadow-lg">
+                <span class="text-sm">macOS</span>
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div id="macMenu" class="hidden absolute top-full mt-2 start-0 w-44 rounded-xl bg-[#111827] border border-amber-500/30 shadow-2xl overflow-hidden z-20 text-sm">
+                <a href="#" class="block px-4 py-2.5 hover:bg-amber-500/15 hover:text-amber-300 transition">Apple Silicon (M1-M4)</a>
+                <a href="#" class="block px-4 py-2.5 hover:bg-amber-500/15 hover:text-amber-300 transition">Intel (x86_64)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Mockup -->
+        <div class="flex justify-center order-2 lg:order-2">
+          <div class="w-[300px] sm:w-[325px] bg-[#111827] rounded-[42px] p-3 border-[6px] border-amber-500/40 shadow-2xl shadow-amber-500/10">
+            <div class="bg-[#0f172a] rounded-[32px] overflow-hidden border border-slate-800">
+              <!-- Status bar -->
+              <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] text-slate-400">
+                <span>7:18</span>
+                <div class="w-16 h-4 bg-black rounded-full"></div>
+                <span>100%</span>
+              </div>
+              <!-- Header -->
+              <div class="px-5 py-3 flex items-center justify-between border-b border-slate-800">
+                <span class="text-slate-400 text-lg">&rsaquo;</span>
+                <span class="font-bold text-amber-400 text-sm" data-i18n="room_settings">إعدادات الغرفة</span>
+                <span class="w-4"></span>
+              </div>
+              <!-- Settings List -->
+              <div class="p-4 space-y-2.5 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_photo">صورة الغرفة</span>
+                  <div class="w-7 h-7 rounded-lg gold-bg"></div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_info">معلومات الغرفة</span>
+                  <span class="text-amber-400">&lsaquo;</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_notice">إشعار الغرفة</span>
+                  <span class="text-slate-400">Hello</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_welcome">رسالة الترحيب</span>
+                  <span class="text-amber-400">&lsaquo;</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_theme">مظهر الغرفة</span>
+                  <span class="text-amber-400">&lsaquo;</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_lock">قفل الغرفة</span>
+                  <span class="text-slate-400" data-i18n="s_gate">بوابة دخول</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_adv">إعدادات متقدمة</span>
+                  <span class="text-amber-400">&lsaquo;</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_accounts">إدارة الحسابات</span>
+                  <span class="text-amber-400">&lsaquo;</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60">
+                  <span class="text-slate-200 font-semibold" data-i18n="s_pm">الرسائل الخاصة</span>
+                  <span class="text-amber-400/90" data-i18n="s_admins">المشرفين فقط</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 lg:py-28 bg-[#0d1324] border-t border-amber-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold gold-text mb-4" data-i18n="why_title">لماذا شاتنا؟</h2>
+        <p class="text-slate-400 text-base sm:text-lg" data-i18n="why_desc">نقدم لك تجربة صوتية استثنائية مع مميزات متقدمة تجعل تواصلك أفضل</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card rounded-3xl p-8 transition duration-300">
+          <div class="w-14 h-14 rounded-2xl gold-bg flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7 text-[#0a0f1c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3" data-i18n="f1_t">اتصال فوري</h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="f1_d">انضم إلى المحادثات الصوتية في ثوانٍ معدودة. لا تأخير، لا انتظار، فقط تواصل سريع ومباشر مع من تحب.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card rounded-3xl p-8 transition duration-300">
+          <div class="w-14 h-14 rounded-2xl gold-bg flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7 text-[#0a0f1c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3" data-i18n="f2_t">خصوصية تامة</h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="f2_d">محادثاتك مشفرة بالكامل. نحن نضمن لك أعلى مستويات الأمان والخصوصية في جميع اتصالاتك.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card rounded-3xl p-8 transition duration-300">
+          <div class="w-14 h-14 rounded-2xl gold-bg flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7 text-[#0a0f1c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3" data-i18n="f3_t">غرف جماعية</h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="f3_d">أنشئ غرف صوتية تستوعب العشرات من المشاركين. مثالي للاجتماعات العائلية ولقاءات الأصدقاء.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card rounded-3xl p-8 transition duration-300">
+          <div class="w-14 h-14 rounded-2xl gold-bg flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7 text-[#0a0f1c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3" data-i18n="f4_t">جودة صوت HD</h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="f4_d">استمتع بصوت نقي وواضح كأنك تتحدث وجهاً لوجه. تقنية متقدمة لإلغاء الضوضاء والصدى.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card rounded-3xl p-8 transition duration-300">
+          <div class="w-14 h-14 rounded-2xl gold-bg flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7 text-[#0a0f1c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3" data-i18n="f5_t">متعدد المنصات</h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="f5_d">استخدم شاتنا على هاتفك أو حاسوبك. تطبيقات متوفرة لجميع الأجهزة مع مزامنة تامة.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card rounded-3xl p-8 transition duration-300">
+          <div class="w-14 h-14 rounded-2xl gold-bg flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7 text-[#0a0f1c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3" data-i18n="f6_t">استهلاك أقل</h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="f6_d">تطبيق خفيف يحافظ على بطارية جهازك ويستهلك بيانات أقل دون التأثير على جودة الصوت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#070b14] border-t border-amber-500/20 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div>
+        <h4 class="text-lg font-bold gold-text mb-4" data-i18n="about_title">عن شاتنا</h4>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="about_desc">
+          شاتنا هو تطبيق المحادثات الصوتية الرائد في المنطقة العربية. نسعى لتقديم أفضل تجربة تواصل صوتي بجودة عالية وأمان تام.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-lg font-bold gold-text mb-4" data-i18n="links_title">روابط سريعة</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="#features" class="hover:text-amber-400 transition" data-i18n="nav_features">المميزات</a></li>
+          <li><a href="#download" class="hover:text-amber-400 transition" data-i18n="nav_download">تحميل التطبيق</a></li>
+          <li><button onclick="openModal('privacyModal')" class="hover:text-amber-400 transition" data-i18n="nav_privacy">سياسة الخصوصية</button></li>
+          <li><button onclick="openModal('termsModal')" class="hover:text-amber-400 transition" data-i18n="nav_terms">شروط الاستخدام</button></li>
+        </ul>
+      </div>
+      <div class="sm:text-end flex flex-col justify-end text-xs text-slate-500">
+        <p>© 2026 <span class="text-amber-400 font-semibold">شاتنا</span>. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Modal -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-amber-500/30 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold gold-text" data-i18n="nav_privacy">سياسة الخصوصية</h3>
+        <button onclick="closeModal('privacyModal')" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <p class="text-slate-300 text-sm leading-relaxed">
+        نلتزم في تطبيق شاتنا بحماية بيانات المستخدمين وخصوصية المحادثات الصوتية والنصية وفق أعلى معايير التشفير والأمان. لا تتم مشاركة بياناتك الشخصية مع أي طرف ثالث.
+      </p>
+      <button onclick="closeModal('privacyModal')" class="w-full py-2.5 rounded-xl gold-bg text-[#0a0f1c] font-bold">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Terms Modal -->
+  <div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-amber-500/30 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold gold-text" data-i18n="nav_terms">شروط الاستخدام</h3>
+        <button onclick="closeModal('termsModal')" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <p class="text-slate-300 text-sm leading-relaxed">
+        باستخدامك لتطبيق شاتنا، فإنك توافق على احترام جميع الأعضاء والالتزام بقواعد الغرف الصوتية وعدم نشر أي محتوى مخالف.
+      </p>
+      <button onclick="closeModal('termsModal')" class="w-full py-2.5 rounded-xl gold-bg text-[#0a0f1c] font-bold">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const dict = {
+      ar: {
+        brand: "شاتنا", nav_download: "تحميل", nav_features: "المميزات", nav_privacy: "سياسة الخصوصية", nav_terms: "شروط الاستخدام",
+        hero_title: "عالمك الاجتماعي يبدأ هنا",
+        hero_desc: "تعرّف على أصدقاء جدد، شارك في المحادثات الصوتية، وتبادل الرسائل مع مجتمع نابض بالحياة.",
+        dl_for: "تحميل لنظام", apk_btn: "ملف APK",
+        room_settings: "إعدادات الغرفة", s_photo: "صورة الغرفة", s_info: "معلومات الغرفة", s_notice: "إشعار الغرفة",
+        s_welcome: "رسالة الترحيب", s_theme: "مظهر الغرفة", s_lock: "قفل الغرفة", s_gate: "بوابة دخول",
+        s_adv: "إعدادات متقدمة", s_accounts: "إدارة الحسابات", s_pm: "الرسائل الخاصة", s_admins: "المشرفين فقط",
+        why_title: "لماذا شاتنا؟", why_desc: "نقدم لك تجربة صوتية استثنائية مع مميزات متقدمة تجعل تواصلك أفضل",
+        f1_t: "اتصال فوري", f1_d: "انضم إلى المحادثات الصوتية في ثوانٍ معدودة. لا تأخير، لا انتظار، فقط تواصل سريع ومباشر مع من تحب.",
+        f2_t: "خصوصية تامة", f2_d: "محادثاتك مشفرة بالكامل. نحن نضمن لك أعلى مستويات الأمان والخصوصية في جميع اتصالاتك.",
+        f3_t: "غرف جماعية", f3_d: "أنشئ غرف صوتية تستوعب العشرات من المشاركين. مثالي للاجتماعات العائلية ولقاءات الأصدقاء.",
+        f4_t: "جودة صوت HD", f4_d: "استمتع بصوت نقي وواضح كأنك تتحدث وجهاً لوجه. تقنية متقدمة لإلغاء الضوضاء والصدى.",
+        f5_t: "متعدد المنصات", f5_d: "استخدم شاتنا على هاتفك أو حاسوبك. تطبيقات متوفرة لجميع الأجهزة مع مزامنة تامة.",
+        f6_t: "استهلاك أقل", f6_d: "تطبيق خفيف يحافظ على بطارية جهازك ويستهلك بيانات أقل دون التأثير على جودة الصوت.",
+        about_title: "عن شاتنا", about_desc: "شاتنا هو تطبيق المحادثات الصوتية الرائد في المنطقة العربية. نسعى لتقديم أفضل تجربة تواصل صوتي بجودة عالية وأمان تام.",
+        links_title: "روابط سريعة"
+      },
+      en: {
+        brand: "Shatna", nav_download: "Download", nav_features: "Features", nav_privacy: "Privacy Policy", nav_terms: "Terms of Use",
+        hero_title: "Your Social World Starts Here",
+        hero_desc: "Meet new friends, join voice rooms, and exchange messages in a vibrant community.",
+        dl_for: "Download for", apk_btn: "APK File",
+        room_settings: "Room Settings", s_photo: "Room Photo", s_info: "Room Info", s_notice: "Room Notice",
+        s_welcome: "Welcome Message", s_theme: "Room Theme", s_lock: "Room Lock", s_gate: "Entry Gate",
+        s_adv: "Advanced Settings", s_accounts: "Manage Accounts", s_pm: "Private Messages", s_admins: "Admins Only",
+        why_title: "Why Shatna?", why_desc: "We offer an exceptional voice experience with advanced features for better communication.",
+        f1_t: "Instant Connection", f1_d: "Join voice chats in seconds. No lag, no waiting, just fast and direct communication.",
+        f2_t: "Full Privacy", f2_d: "Your chats are fully encrypted. We ensure the highest levels of security and privacy.",
+        f3_t: "Group Rooms", f3_d: "Create voice rooms for dozens of participants. Perfect for friends and communities.",
+        f4_t: "HD Voice Quality", f4_d: "Enjoy crystal clear audio with advanced noise and echo cancellation.",
+        f5_t: "Cross-Platform", f5_d: "Use Shatna on your phone or PC with seamless real-time sync.",
+        f6_t: "Low Consumption", f6_d: "Lightweight app that saves battery and data without compromising audio quality.",
+        about_title: "About Shatna", about_desc: "Shatna is the leading voice chat app delivering high-quality, secure communication.",
+        links_title: "Quick Links"
+      }
+    };
+
+    let currentLang = 'ar';
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[currentLang][key]) el.textContent = dict[currentLang][key];
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  </script>
+</body>
+</html>
